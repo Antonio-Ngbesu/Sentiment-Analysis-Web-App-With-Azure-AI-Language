@@ -2,6 +2,9 @@
 
 This project is part of my Azure AI learning journey, where I'm exploring and implementing real-world applications using Azure's AI services. This web application demonstrates practical use of Azure AI Language service for text analysis.
 
+<img width="997" height="850" alt="image" src="https://github.com/user-attachments/assets/82d27b8d-a804-4d83-a18f-2a5bf6c53513" />
+
+
 ## Project Overview
 
 This Flask-based web application showcases the power of Azure AI Language by providing:
@@ -113,6 +116,4 @@ As a learning project, I welcome suggestions, feedback, and contributions! Feel 
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
-![alt text](image.png)
 
-![alt text](image-1.png)
