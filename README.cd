@@ -1,14 +1,14 @@
-# Azure Sentiment Analysis Web App
+#Azure Sentiment Analysis Web App
 
 A Flask web app that analyzes user-input text for sentiment, entities, and key phrases using Azure AI Language (Text Analytics).
 
-## Features
+##Features
 
 - Sentiment analysis
 - Entity recognition
 - Key phrase extraction
 
-## Setup
+##Setup
 
 1. Clone this repo and navigate to `azure-sentiment-app`.
 2. Copy `.env.example` to `.env` and fill in your Azure credentials:
