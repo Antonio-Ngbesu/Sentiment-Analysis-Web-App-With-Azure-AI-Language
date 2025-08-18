@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Sentiment Analysis</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background-color: #f8f9fa;
+        padding: 20px;
+      }
+      .container {
+        max-width: 800px;
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      }
+      .progress {
+        height: 25px;
+        font-size: 0.9rem;
+        font-weight: bold;
+      }
+      .badge {
+        font-size: 0.9rem;
+        padding: 8px 12px;
+      }
+      .card {
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container mt-5">
+      <h1>Sentiment Analysis</h1>
+
+      <form method="post" class="mb-4">
+        <div class="form-group">
+          <label for="user_text">Enter text to analyze:</label>
+          <textarea
+            class="form-control"
+            id="user_text"
+            name="user_text"
+            rows="4"
+            required
+          >
+{{ request.form.user_text or '' }}</textarea
+          >
+        </div>
+        <button type="submit" class="btn btn-primary mt-3">Analyze</button>
+      </form>
+
+      {% if error %}
+      <div class="alert alert-danger">{{ error }}</div>
+      {% endif %} {% if result %}
+      <!-- Sentiment Analysis -->
+      <div class="card mt-4">
+        <div class="card-body">
+          <h5 class="card-title">Sentiment Analysis</h5>
+          <div
+            class="alert {% if result.sentiment.sentiment == 'positive' %}alert-success {% elif result.sentiment.sentiment == 'negative' %}alert-danger {% else %}alert-secondary{% endif %}"
+          >
+            Overall Sentiment:
+            <strong>{{ result.sentiment.sentiment | title }}</strong>
+          </div>
+
+          <h6 class="mt-3">Confidence Scores:</h6>
+          <div class="mt-2">
+            <label>Positive</label>
+            <div class="progress mb-2">
+              <div
+                class="progress-bar bg-success"
+                role="progressbar"
+                style="width: {{ result.sentiment.scores.positive * 100 }}%"
+              >
+                {{ "%.1f"|format(result.sentiment.scores.positive * 100) }}%
+              </div>
+            </div>
+
+            <label>Neutral</label>
+            <div class="progress mb-2">
+              <div
+                class="progress-bar bg-secondary"
+                role="progressbar"
+                style="width: {{ result.sentiment.scores.neutral * 100 }}%"
+              >
+                {{ "%.1f"|format(result.sentiment.scores.neutral * 100) }}%
+              </div>
+            </div>
+
+            <label>Negative</label>
+            <div class="progress mb-2">
+              <div
+                class="progress-bar bg-danger"
+                role="progressbar"
+                style="width: {{ result.sentiment.scores.negative * 100 }}%"
+              >
+                {{ "%.1f"|format(result.sentiment.scores.negative * 100) }}%
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Entities -->
+      <div class="card mt-4">
+        <div class="card-body">
+          <h5 class="card-title">Detected Entities</h5>
+          {% if result.entities %}
+          <div class="mt-3">
+            {% for entity in result.entities %}
+            <span class="badge bg-info me-2 mb-2">
+              {{ entity.text }}
+              <small>({{ entity.category }})</small>
+            </span>
+            {% endfor %}
+          </div>
+          {% else %}
+          <p class="text-muted">No entities detected</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Key Phrases -->
+      <div class="card mt-4">
+        <div class="card-body">
+          <h5 class="card-title">Key Phrases</h5>
+          {% if result.key_phrases %}
+          <div class="mt-3">
+            {% for phrase in result.key_phrases %}
+            <span class="badge bg-primary me-2 mb-2">{{ phrase }}</span>
+            {% endfor %}
+          </div>
+          {% else %}
+          <p class="text-muted">No key phrases detected</p>
+          {% endif %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>
