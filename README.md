@@ -2,6 +2,9 @@
 
 This project is part of my Azure AI learning journey, where I'm exploring and implementing real-world applications using Azure's AI services. This web application demonstrates practical use of Azure AI Language service for text analysis.
 
+<img width="997" height="791" alt="image" src="https://github.com/user-attachments/assets/cf6f203d-3f46-46a6-87ad-eb91c46c8f80" />
+
+
 <img width="997" height="850" alt="image" src="https://github.com/user-attachments/assets/82d27b8d-a804-4d83-a18f-2a5bf6c53513" />
 
 
